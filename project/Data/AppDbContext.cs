@@ -12,24 +12,20 @@ namespace project.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // SQLite connection string
             optionsBuilder.UseSqlite("Data Source=ProjectManagement.db");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Composite Primary Key for EmployeeProject join entity
             modelBuilder.Entity<EmployeeProject>()
                 .HasKey(ep => new { ep.EmployeeId, ep.ProjectId });
 
-            // Configure Many-to-One: Department - Employee
             modelBuilder.Entity<Employee>()
                 .HasOne(e => e.Department)
                 .WithMany(d => d.Employees)
                 .HasForeignKey(e => e.DepartmentId)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            // Configure Many-to-Many: Employee - EmployeeProject - Project
             modelBuilder.Entity<EmployeeProject>()
                 .HasOne(ep => ep.Employee)
                 .WithMany(e => e.EmployeeProjects)

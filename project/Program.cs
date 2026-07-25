@@ -131,7 +131,6 @@ namespace project
                     dept.Name = newName.Trim();
                 }
 
-                // Sub-option: Assign Employee to Department
                 Console.Write("Do you want to assign an Employee to this Department? (y/n): ");
                 string? assignChoice = Console.ReadLine();
                 if (assignChoice?.ToLower() == "y")
@@ -299,7 +298,6 @@ namespace project
                 var emp = SelectEmployee(db, "Select Employee to Edit");
                 if (emp == null) return;
 
-                // Reload employee with details
                 emp = db.Employees
                     .Include(e => e.Department)
                     .Include(e => e.EmployeeProjects)
@@ -310,7 +308,6 @@ namespace project
 
                 Console.WriteLine($"\n--- Editing Employee: {emp.Name} ---");
 
-                // Edit Data (Display old data before edit so user can keep it by pressing Enter)
                 Console.Write($"Enter Name [{emp.Name}]: ");
                 string? newName = Console.ReadLine();
                 if (!string.IsNullOrWhiteSpace(newName)) emp.Name = newName.Trim();
@@ -326,7 +323,6 @@ namespace project
                     emp.Salary = newSalary;
                 }
 
-                // Edit Department Assignment
                 string currentDeptName = emp.Department != null ? emp.Department.Name : "None";
                 Console.WriteLine($"Current Department: {currentDeptName}");
                 Console.Write("Change Department? (y/n): ");
@@ -336,7 +332,6 @@ namespace project
                     emp.DepartmentId = dept?.Id;
                 }
 
-                // Assign or Remove from Projects
                 Console.WriteLine("\nProject Options:");
                 Console.WriteLine("1. Assign to a new Project");
                 Console.WriteLine("2. Remove from an assigned Project");
@@ -553,7 +548,6 @@ namespace project
                 string? newDesc = Console.ReadLine();
                 if (!string.IsNullOrWhiteSpace(newDesc)) proj.Description = newDesc.Trim();
 
-                // Option: Assign Employee to Project
                 Console.Write("Do you want to assign an Employee to this project? (y/n): ");
                 if (Console.ReadLine()?.ToLower() == "y")
                 {
@@ -638,7 +632,6 @@ namespace project
 
         #region Helper Methods (Serial Number Mapping & Input Utilities)
 
-        // Helper to select a Department using Serial Number Mapping (Hides Database ID)
         static Department? SelectDepartment(AppDbContext db, string title)
         {
             var list = db.Departments.ToList();
@@ -666,7 +659,6 @@ namespace project
             return null;
         }
 
-        // Helper to select an Employee using Serial Number Mapping (Hides Database ID)
         static Employee? SelectEmployee(AppDbContext db, string title)
         {
             var list = db.Employees.ToList();
@@ -694,7 +686,6 @@ namespace project
             return null;
         }
 
-        // Helper to select a Project using Serial Number Mapping (Hides Database ID)
         static Project? SelectProject(AppDbContext db, string title)
         {
             var list = db.Projects.ToList();

@@ -7,11 +7,9 @@ namespace project.Models
         public string JobTitle { get; set; } = string.Empty;
         public decimal Salary { get; set; }
 
-        // Foreign Key & Navigation property for Department (1 - Many)
         public int? DepartmentId { get; set; }
         public virtual Department? Department { get; set; }
 
-        // Navigation property for Projects (Many - Many)
         public virtual ICollection<EmployeeProject> EmployeeProjects { get; set; } = new List<EmployeeProject>();
     }
 }
